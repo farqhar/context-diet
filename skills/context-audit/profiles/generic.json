@@ -1,0 +1,14 @@
+{
+  "name": "generic",
+  "description": "Cautious defaults for any project. Applied last, after your project file and any detected profiles.",
+  "folders": {
+    "dependency": ["node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".next", ".nuxt", ".svelte-kit", ".turbo", ".cache", "coverage", "target", ".pytest_cache", ".mypy_cache"],
+    "dump": ["logs", "exports"],
+    "cold": ["archive", "_archive", "old", "backup", "backups", "tmp"]
+  },
+  "files": {
+    "dependency": ["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb", "Cargo.lock", "poetry.lock", "Pipfile.lock", "uv.lock", "composer.lock", "Gemfile.lock", "go.sum"],
+    "generated": ["*.map", "*.min.js", "*.min.css", "*.generated.*"],
+    "dump": ["*.log", "*.csv", "*.tsv", "*.jsonl", "*.ndjson", "*.dump"]
+  }
+}

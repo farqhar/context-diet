@@ -21,7 +21,7 @@ This kit gives you three things:
 
 | Piece | What it does |
 |---|---|
-| [`skills/context-audit/context-audit.py`](skills/context-audit/context-audit.py) | Measures it. Ranks every file by estimated tokens and tells you what to trim, archive or block. |
+| [`skills/context-audit/context-audit.py`](skills/context-audit/context-audit.py) | Measures it. Ranks every file by estimated tokens, works out what role each one plays, and suggests only what's safe for that role. |
 | [`scaffold/`](scaffold/) | Prevents it. A project layout with clear live / reference / cold zones and a short `CLAUDE.md`. |
 | [`skills/context-audit/SKILL.md`](skills/context-audit/SKILL.md) | Fixes it. A Claude skill that runs the audit, proposes a leaner layout and applies it once you agree. |
 
@@ -74,6 +74,39 @@ This is the real lever, more than any instruction in `CLAUDE.md`. "Please don't 
 archive/" is a request the agent can forget, while a deny rule is enforced. The audit
 script reads these rules, so blocked files show up as blocked.
 
+One catch: a Read deny rule also stops the agent *searching* a file. Block your logs and
+exports, but never the files the agent uses as a map, like generated database types.
+
+## It adapts to your project
+
+A `.sql` file is a data dump in one project and a migration your CI depends on in another.
+So the audit doesn't judge files by extension alone. It gives each file one of eight
+roles, and each role has exactly one safe action:
+
+| Role | Example | Safe action |
+|---|---|---|
+| instructions | `CLAUDE.md`, `AGENTS.md` | Trim to rules and pointers |
+| source | code, migrations, docs | Leave alone |
+| generated reference | Supabase `types.ts` | Keep searchable; never block |
+| dependency | lockfiles, `node_modules/` | Deny reads |
+| data dump | logs, exports | Summarise, then deny reads |
+| duplicate | SQL bundles copied from migrations | Name the real copy |
+| cold storage | `archive/`, backups | Deny reads |
+| unknown | big, unclear | Ask. Never archive on a guess |
+
+Roles come from four layers, and the first match wins:
+
+1. **Your project file.** `.context-diet.json` records what only you know: "these copies
+   are deliberate", "keep this folder". The skill writes it for you after asking.
+2. **Profiles** that match your project. `supabase-app` is detected from `supabase/config.toml`
+   and knows that migrations are code and `types.ts` is your schema.
+3. **Facts.** Files that repeat other files, files with a "generated" header, and files your
+   `CLAUDE.md`, `AGENTS.md` or CI mention, which are marked load-bearing and never moved.
+4. **Generic defaults** for everything else.
+
+Full details, the project-file format and how to contribute a profile for your stack are in
+[`roles.md`](skills/context-audit/roles.md).
+
 ## Using the skill
 
 Install the plugin (one line, above), or copy the `skills/context-audit/` folder into
@@ -87,7 +120,10 @@ estimated savings, and only moves files once you approve. It never deletes.
 - Token counts are estimates (about 4 characters per token). They're good for finding what's
   big, not for exact billing.
 - Binary files (images, PDFs, zips) are skipped. Agents mostly don't read them unless asked.
-- Options: `--top 30` lists more files, and `--big 3000` lowers the "big file" threshold.
+- Options: `--top 30` lists more files, `--big 3000` lowers the "big file" threshold, and
+  `--json` prints every file's facts and role.
+- Tests: `python3 -m unittest discover -s tests` checks the worked example's numbers and a
+  fictional Supabase app with every mistake the first version made.
 
 ## Licence
 
