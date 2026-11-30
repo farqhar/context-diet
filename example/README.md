@@ -9,12 +9,12 @@ The same project in two states, so you can see what the audit catches.
 
 Reports: [audit-before.md](audit-before.md) · [audit-after.md](audit-after.md)
 
-Run it yourself from the `context-kit/` folder:
+Run it yourself from the repo root:
 
 ```bash
-python3 skill/context-audit/context-audit.py example/before
+python3 skills/context-audit/context-audit.py example/before
 ```
 
 ```bash
-python3 skill/context-audit/context-audit.py example/after
+python3 skills/context-audit/context-audit.py example/after
 ```

@@ -1,6 +1,14 @@
-# Context kit: spend fewer credits
+# context-diet
 
-**Most AI cost is the stuff the agent reads, not the question you ask.**
+**Audit where your tokens go. In the worked example, what Claude loads every session drops from 3,224 tokens to 174, and nothing is deleted.**
+
+Most AI cost is the stuff the agent reads, not the question you ask. One command shows you where it goes.
+
+```text
+/plugin install context-diet --marketplace farqhar/context-diet
+```
+
+Then ask Claude Code: *"Audit this project's context and suggest a leaner layout."* Prefer no plugin? The script runs on its own with Python 3 (see the [quickstart](#quickstart-2-minutes)).
 
 ![The context audit run on a messy project, then on the same project reorganised](demo.gif)
 
@@ -13,9 +21,9 @@ This kit gives you three things:
 
 | Piece | What it does |
 |---|---|
-| [`skill/context-audit/context-audit.py`](skill/context-audit/context-audit.py) | Measures it. Ranks every file by estimated tokens and tells you what to trim, archive or block. |
+| [`skills/context-audit/context-audit.py`](skills/context-audit/context-audit.py) | Measures it. Ranks every file by estimated tokens and tells you what to trim, archive or block. |
 | [`scaffold/`](scaffold/) | Prevents it. A project layout with clear live / reference / cold zones and a short `CLAUDE.md`. |
-| [`skill/context-audit/SKILL.md`](skill/context-audit/SKILL.md) | Fixes it. A Claude skill that runs the audit, proposes a leaner layout and applies it once you agree. |
+| [`skills/context-audit/SKILL.md`](skills/context-audit/SKILL.md) | Fixes it. A Claude skill that runs the audit, proposes a leaner layout and applies it once you agree. |
 
 ## What the difference looks like
 
@@ -35,7 +43,7 @@ the agent out of the cold folders.
 **1. Measure your project.** You need Python 3, which is already on macOS.
 
 ```bash
-python3 skill/context-audit/context-audit.py ~/path/to/your/project
+python3 skills/context-audit/context-audit.py ~/path/to/your/project
 ```
 
 You'll get three totals, the largest files and a list of suggestions. Add `--md` for a markdown
@@ -68,8 +76,9 @@ script reads these rules, so blocked files show up as blocked.
 
 ## Using the skill
 
-Copy the `skill/context-audit/` folder into `~/.claude/skills/` (Claude Code), or zip it and
-upload it in the Skills section of the Claude app's settings. Then ask:
+Install the plugin (one line, above), or copy the `skills/context-audit/` folder into
+`~/.claude/skills/` yourself. In the Claude app, zip the folder and upload it in the Skills
+section of settings. Then ask:
 *"Audit this project's context and suggest a leaner layout."* It measures, proposes a plan with
 estimated savings, and only moves files once you approve. It never deletes.
 
@@ -79,3 +88,9 @@ estimated savings, and only moves files once you approve. It never deletes.
   big, not for exact billing.
 - Binary files (images, PDFs, zips) are skipped. Agents mostly don't read them unless asked.
 - Options: `--top 30` lists more files, and `--big 3000` lowers the "big file" threshold.
+
+## Licence
+
+Code is MIT. Documentation, skills and templates are CC BY 4.0. Use and adapt them freely, with credit.
+
+Part of [ai-for-operators](https://github.com/farqhar/ai-for-operators), a kit for people setting up AI for a team without being the engineer on it.

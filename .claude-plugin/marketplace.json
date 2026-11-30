@@ -1,0 +1,15 @@
+{
+  "name": "context-diet",
+  "description": "Audit where your tokens go and cut what Claude reads every session.",
+  "owner": {
+    "name": "Farquhar",
+    "url": "https://github.com/farqhar"
+  },
+  "plugins": [
+    {
+      "name": "context-diet",
+      "source": "./",
+      "description": "Context audit: ranks every file by estimated tokens, flags what to trim, archive or block, and proposes a leaner layout. Never deletes."
+    }
+  ]
+}
