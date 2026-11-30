@@ -1,0 +1,13 @@
+{
+  "name": "supabase-app",
+  "description": "Apps with a Supabase backend, including most Lovable projects. Migrations are code; the generated types file is the agent's map of your database.",
+  "detect": ["supabase/config.toml", "supabase/migrations", "src/integrations/supabase"],
+  "files": {
+    "source": ["supabase/migrations/**", "supabase/functions/**", "supabase/seed.sql", "supabase/config.toml"],
+    "generated": ["src/integrations/supabase/types.ts", "**/database.types.ts", "**/supabase.types.ts"]
+  },
+  "notes": {
+    "src/integrations/supabase/types.ts": "This is your database schema as TypeScript. Agents should search it for table and column names, not read it whole.",
+    "**/database.types.ts": "This is your database schema as TypeScript. Agents should search it for table and column names, not read it whole."
+  }
+}

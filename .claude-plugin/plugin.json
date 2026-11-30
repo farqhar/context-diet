@@ -1,0 +1,13 @@
+{
+  "name": "context-diet",
+  "version": "0.1.0",
+  "description": "Audit where your tokens go. Measures what Claude loads and can reach in a project, proposes a leaner layout, and applies it only once you agree. Never deletes.",
+  "author": {
+    "name": "Farquhar",
+    "url": "https://github.com/farqhar"
+  },
+  "homepage": "https://github.com/farqhar/context-diet",
+  "repository": "https://github.com/farqhar/context-diet",
+  "license": "MIT",
+  "keywords": ["tokens", "context", "cost", "claude-md", "audit", "credits"]
+}

@@ -1,0 +1,24 @@
+# Runs the audit's regression tests: the worked example's numbers must not drift,
+# and the fictional Supabase app must never get advice that would break it.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Python 3 comes preinstalled on GitHub's Ubuntu runners; the script
+      # uses only the standard library, so there's nothing to install.
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v

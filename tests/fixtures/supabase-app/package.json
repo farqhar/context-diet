@@ -1,0 +1,13 @@
+{
+  "name": "bookings-app",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check:db": "node scripts/check-ledger.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "react": "^18.3.1"
+  }
+}
